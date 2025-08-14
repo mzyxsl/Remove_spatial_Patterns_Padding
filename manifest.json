@@ -1,0 +1,18 @@
+{
+    "format_version": 2,
+    "header": {
+        "description": "Remove spatial Patterns Padding",
+        "name": "Remove spatial Patterns Padding",
+        "uuid": "ce4af206-0e08-45a0-b457-bd99dc2b5900",
+        "version": [0, 0, 1],
+        "min_engine_version": [ 1, 21, 100 ]
+    },
+    "modules": [
+        {
+            "description": "Remove spatial Patterns Padding",
+            "type": "resources",
+            "uuid": "452ec05b-b8b6-41cd-9ad2-950d8545af9e",
+            "version": [0, 0, 1]
+        }
+    ]
+}
