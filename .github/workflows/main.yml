@@ -1,0 +1,32 @@
+name: Upload mcpack
+
+on:
+ push:
+   branches: [ "main" ]
+ pull_request:
+   branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Remove .git folder
+      run: rm -rf ./.git
+
+    - name: Remove .github folder
+      run: rm -rf ./.github
+
+    - name: Pack MCBE_Remove_spatial_Patterns_Padding.zip
+      run: zip -r MCBE_Remove_spatial_Patterns_Padding.zip ./
+
+    - name: Rename MCBE_Remove_spatial_Patterns_Padding.mcpack
+      run: mv MCBE_Remove_spatial_Patterns_Padding.zip MCBE_Remove_spatial_Patterns_Padding.mcpack
+      
+    - name: Upload mcpack
+      uses: actions/upload-artifact@v4
+      with:
+        name: MCBE_Remove_spatial_Patterns_Padding
+        path: MCBE_Remove_spatial_Patterns_Padding.*
